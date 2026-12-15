@@ -26,6 +26,11 @@ not used to play on a computer. Everything is configurable. Ideal to introduce M
 - Fabric uses Cloth Config and Mod Menu for its configuration screen.
 - Forge and NeoForge use native client configuration; Forge also exposes a scrollable in-game screen from the mods list.
 
+**Toggle key**
+
+Bind "Toggle aim assistance" in Options > Controls > Key Binds (Miscellaneous) to turn the assistance on or off
+without opening the configuration. The toggle lasts until the game is closed.
+
 **Screenshots**
 
 ![Fighting assistance](.github/assets/motorassistance-fighting.gif)

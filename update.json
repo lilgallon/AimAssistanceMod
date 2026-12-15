@@ -19,7 +19,7 @@
     "3.2.0": "Minecraft 26.3 support for Forge"
   },
   "26.4": {
-    "3.3.0": "Minecraft 26.4 support"
+    "3.3.0": "Minecraft 26.4 support and a key binding to toggle aim assistance"
   },
   "promos": {
     "1.19.4-latest": "1.0.0",

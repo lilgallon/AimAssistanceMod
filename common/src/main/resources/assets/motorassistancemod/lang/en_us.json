@@ -38,5 +38,8 @@
   "text.autoconfig.motorassistancemod.option.modConfig.stopAttackOnReached.tooltip": "Stop attack assistance once the targeted entity is reached.",
   "motorassistancemod.hud.disabled": "Aim assist · Off",
   "motorassistancemod.hud.ready": "Aim assist · Ready",
-  "motorassistancemod.hud.assisting": "Aim assist · Assisting"
+  "motorassistancemod.hud.assisting": "Aim assist · Assisting",
+  "key.motorassistancemod.toggle": "Toggle aim assistance",
+  "motorassistancemod.toggle.enabled": "Aim assistance enabled",
+  "motorassistancemod.toggle.disabled": "Aim assistance disabled"
 }

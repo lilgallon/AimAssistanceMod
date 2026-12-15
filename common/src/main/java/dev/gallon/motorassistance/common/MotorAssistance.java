@@ -9,6 +9,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 
 import java.util.Objects;
@@ -19,6 +20,7 @@ public class MotorAssistance {
     private static LocalPlayer activePlayer = null;
     private static MotorAssistanceConfig config = null;
     private static boolean started = false;
+    private static final AssistanceToggle TOGGLE = new AssistanceToggle();
     private static final FailureGuard FAILURE_GUARD = new FailureGuard((phase, failure) -> {
         motorAssistance = null;
         activePlayer = null;
@@ -37,6 +39,12 @@ public class MotorAssistance {
 
         FAILURE_GUARD.run("initialization", () -> {
             SingleEventBus.listen(TickEvent.class, e -> FAILURE_GUARD.run("tick", () -> {
+                handleToggleKey();
+                if (!TOGGLE.isEnabled()) {
+                    motorAssistance = null;
+                    activePlayer = null;
+                    return;
+                }
                 initOrResetMotorAssistance(config);
                 if (motorAssistance != null) {
                     motorAssistance.analyseEnvironment();
@@ -60,7 +68,7 @@ public class MotorAssistance {
 
         FAILURE_GUARD.run("HUD rendering", () -> {
             AssistanceStatus status;
-            if (!config.getAimBlock() && !config.getAimEntity()) {
+            if (!TOGGLE.isEnabled() || (!config.getAimBlock() && !config.getAimEntity())) {
                 status = AssistanceStatus.DISABLED;
             } else if (motorAssistance != null && motorAssistance.isAssisting()) {
                 status = AssistanceStatus.ASSISTING;
@@ -69,6 +77,18 @@ public class MotorAssistance {
             }
             AssistanceIndicator.extractRenderState(graphics, config, status);
         });
+    }
+
+    private static void handleToggleKey() {
+        while (MotorAssistanceKeys.TOGGLE_ASSISTANCE.consumeClick()) {
+            boolean enabled = TOGGLE.toggle();
+            LocalPlayer player = Minecraft.getInstance().player;
+            if (player != null) {
+                player.sendOverlayMessage(Component.translatable(
+                        enabled ? "motorassistancemod.toggle.enabled" : "motorassistancemod.toggle.disabled"
+                ));
+            }
+        }
     }
 
     private static void initOrResetMotorAssistance(MotorAssistanceConfig config) {
