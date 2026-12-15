@@ -2,6 +2,7 @@ package dev.gallon.motorassistance.forge.config;
 
 import com.mojang.logging.LogUtils;
 import dev.gallon.motorassistance.common.domain.MotorAssistanceConfig;
+import net.minecraft.client.gui.components.AbstractScrollArea;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
@@ -25,6 +26,9 @@ public final class MotorAssistanceConfigScreen extends Screen {
     private static final int CONTROL_WIDTH = 140;
     private static final int OPTION_HEIGHT = 20;
     private static final int BUTTON_WIDTH = 95;
+    // Vanilla defaults used by ScrollableLayout when no scrollbar settings are given.
+    private static final int SCROLL_RATE = 10;
+    private static final int SCROLLBAR_SPACING = 4;
     private static final int INVALID_TEXT_COLOR = 0xFFFF5555;
     private static final String OPTION_PREFIX = "text.autoconfig.motorassistancemod.option.modConfig.";
 
@@ -140,7 +144,10 @@ public final class MotorAssistanceConfigScreen extends Screen {
                 minecraft,
                 options,
                 layout.getContentHeight(),
-                ScrollableLayout.ReserveStrategy.RIGHT
+                AbstractScrollArea.defaultSettings(SCROLL_RATE),
+                SCROLLBAR_SPACING,
+                ScrollableLayout.ReserveStrategy.RIGHT,
+                null
         );
         scrollableOptions.setMinWidth(LABEL_WIDTH + CONTROL_WIDTH + 16);
         layout.addToContents(scrollableOptions, settings -> settings.alignHorizontallyCenter());

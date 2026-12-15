@@ -1,13 +1,12 @@
-## Version 3.2.0 Fabric
+## Version 3.3.0 Fabric
 
-_supports Minecraft 26.3.x_
+_supports Minecraft 26.4.x_
 
 Requirements:
-- Fabric Loader: `>=0.19.5`
-- Fabric API: `>=0.162.0+26.3`
-- Cloth Config API: `>=26.3.159`
-- Optional Mod Menu: `21.0.0`
+- Fabric Loader: `>=0.20.1`
+- Fabric API: `>=0.169.4+26.4`
+- Cloth Config API: `>=26.4.173`
+- Optional Mod Menu: `22.0.0-rc.1`
 
 Changes:
-- Made the configuration screen crash-proof when saving: the configuration no longer exposes internal constants to Cloth Config.
-- Updated Fabric API, Cloth Config API, and Mod Menu.
+- Ported to Minecraft 26.4. Minecraft 26.3 is no longer supported by this version.

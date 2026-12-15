@@ -1,9 +1,9 @@
-## Version 3.2.0 NeoForge
+## Version 3.3.0 NeoForge
 
-_supports Minecraft 26.3.x_
+_supports Minecraft 26.4.x_
 
 Requirements:
-- NeoForge: `>=26.3.0.64-beta, <26.4`
+- NeoForge: `>=26.4.0.34-beta, <26.5`
 
 Changes:
-- Raised the minimum supported NeoForge version to `26.3.0.64-beta`.
+- Ported to Minecraft 26.4. Minecraft 26.3 is no longer supported by this version.

@@ -1,9 +1,9 @@
-## Version 3.2.0 Forge
+## Version 3.3.0 Forge
 
-_supports Minecraft 26.3.x_
+_supports Minecraft 26.4.x_
 
 Requirements:
-- Forge: `>=66.0.9`
+- Forge: `>=67.0.5`
 
 Changes:
-- Ported to Minecraft 26.3. Minecraft 26.2 is no longer supported by this version.
+- Ported to Minecraft 26.4. Minecraft 26.3 is no longer supported by this version.

@@ -1,7 +1,6 @@
 package dev.gallon.motorassistance.common.mixins;
 
 import dev.gallon.motorassistance.common.MotorAssistance;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,10 +14,9 @@ public abstract class HudMixin {
     @Shadow(remap = false)
     public abstract boolean isHidden();
 
-    @Inject(method = "extractRenderState", at = @At("TAIL"), remap = false)
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"), remap = false)
     private void extractAssistanceIndicator(
             GuiGraphicsExtractor graphics,
-            DeltaTracker deltaTracker,
             CallbackInfo callbackInfo
     ) {
         if (!isHidden()) {
