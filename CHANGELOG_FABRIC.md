@@ -1,13 +1,12 @@
-## Version 3.3.0 Fabric
+## Version 3.3.1 Fabric
 
-_supports Minecraft 26.4.x_
+_supports Minecraft 26.4.1_
 
 Requirements:
 - Fabric Loader: `>=0.20.1`
-- Fabric API: `>=0.169.4+26.4`
+- Fabric API: `>=0.170.1+26.4.1`
 - Cloth Config API: `>=26.4.173`
-- Optional Mod Menu: `22.0.0-rc.1`
+- Optional Mod Menu: `22.0.0-rc.3`
 
 Changes:
-- Ported to Minecraft 26.4. Minecraft 26.3 is no longer supported by this version.
-- Added a "Toggle aim assistance" key binding (unbound by default, under Miscellaneous) to turn the assistance on or off for the session ([#7](https://github.com/lilgallon/AimAssistanceMod/issues/7)).
+- Ported to Minecraft 26.4.1. For Minecraft 26.4, use version 3.3.0.

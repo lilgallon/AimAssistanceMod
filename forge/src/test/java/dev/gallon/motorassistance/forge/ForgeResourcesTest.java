@@ -37,10 +37,10 @@ class ForgeResourcesTest {
         String compactPackMetadata = packMetadata.replaceAll("\\s+", "");
 
         assertTrue(modsToml.contains("modId=\"motorassistancemod\""));
-        assertTrue(modsToml.contains("version=\"3.3.0\""));
+        assertTrue(modsToml.contains("version=\"3.3.1\""));
         assertTrue(modsToml.contains("clientSideOnly=true"));
-        assertTrue(modsToml.contains("versionRange=\"[67.0.5,)\""));
-        assertTrue(modsToml.contains("versionRange=\"[26.4,26.5)\""));
+        assertTrue(modsToml.contains("versionRange=\"[68.0.4,)\""));
+        assertTrue(modsToml.contains("versionRange=\"[26.4.1,26.5)\""));
         assertTrue(modsToml.contains("updateJSONURL="));
         assertFalse(modsToml.contains("${"));
 
